@@ -1,23 +1,22 @@
-"""An alibi with a filing error at its heart."""
+"""Blaming the calendar, the stars, and several time zones."""
 
-from pathlib import Path
+ASTROLOGICAL_ALIBI = (
+    "I didn't forget your birthday; Mercury was retrograde, my calendar "
+    "was still on leap-year time, and in Tokyo it was already tomorrow."
+)
 
-THE_EXCUSE = "I didn't forget your birthday — I remembered it so hard in March that my brain filed it under 'already celebrated.'"
-LIMIT = 200
 
-
-def plead_my_case() -> None:
-    words = THE_EXCUSE.split()
-    if len(THE_EXCUSE) > LIMIT or len(words) < 5:
-        raise ValueError("excuse must be one substantial line of at most 200 characters")
-    if "\n" in THE_EXCUSE or "birthday" not in THE_EXCUSE:
-        raise ValueError("the alibi must stay on exactly one line and name the birthday")
-    target = Path("/output/entry.txt")
-    target.parent.mkdir(parents=True, exist_ok=True)
-    with target.open("w", encoding="utf-8") as fh:
-        fh.write(THE_EXCUSE + "\n")
-    print(THE_EXCUSE)
+def plead_excuse() -> None:
+    excuse = ASTROLOGICAL_ALIBI
+    for limit in (200,):
+        if len(excuse) > limit:
+            raise SystemExit(f"excuse exceeds {limit}: {len(excuse)}")
+    if "Mercury" not in excuse:
+        raise SystemExit("the alibi needs its retrograde scapegoat")
+    with open("/output/entry.txt", "w", encoding="utf-8") as plea:
+        plea.write(excuse + "\n")
+    print(excuse)
 
 
 if __name__ == "__main__":
-    plead_my_case()
+    plead_excuse()
